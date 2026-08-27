@@ -3,12 +3,11 @@ from flask import Flask, jsonify
 from mysql.connector import connect, Error
 from flask_cors import CORS
 
-
 app = Flask(__name__)
 CORS(app)
 
 def connection():
-    return mysql.connector.connect (
+    connect(
         host = "127.0.0.1",
         user = "root",
         password =" smailia",
