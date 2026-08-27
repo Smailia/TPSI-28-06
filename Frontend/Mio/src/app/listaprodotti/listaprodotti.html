@@ -1,0 +1,11 @@
+@if (loading) {
+  <p>Caricamento in corso...</p>
+} @else {
+  @for (prodotto of prodotti; track prodotto.id) {
+    <div class="prodotto-card">
+      <h3>{{ prodotto.nome }}</h3>
+      <p>{{ prodotto.prezzoivato }} €</p>
+      <button [routerLink]="['/prodotto', prodotto.id]">Vedi Dettaglio</button>
+    </div>
+  }
+}
