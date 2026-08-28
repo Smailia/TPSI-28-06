@@ -5,7 +5,7 @@
       <h1>{{ prodotto.nome }}</h1>
       <h1>{{ prodotto.prezzo_ivato }} €</h1>
       <button (click)="aggiungiAlCarrello(prodotto)">Aggiungi al carrello</button>
-      <button [routerLink]="['/prodotto', prodotto.id]">Vedi Dettaglio</button><br><br><br>
+      <button [routerLink]="['/prodotto', prodotto.id]">Vedi Dettaglio</button><br><br>
   }
 }
-<a routerLink="/carrello">Vai al carrello</a>
+<button routerLink="/carrello">Vai al carrello</button>
