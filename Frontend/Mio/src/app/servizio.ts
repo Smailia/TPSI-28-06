@@ -8,7 +8,7 @@ import { Prodotto } from './models';
 })
 
 export class ProdottoServizio {
-    private apiUrl = 'https://ubiquitous-space-cod-5gx6g565976rf4gg-5000.app.github.dev/';
+    private apiUrl = 'https://ubiquitous-space-cod-5gx6g565976rf4gg-5000.app.github.dev/api/prodotti';
      constructor(private http: HttpClient) {}
      getProdotti(): Observable<Prodotto[]> {
         return this.http.get<Prodotto[]>(this.apiUrl);

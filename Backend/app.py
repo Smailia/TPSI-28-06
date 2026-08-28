@@ -22,28 +22,23 @@ DB_NAME = os.environ.get("DB_NAME", "negozio")
 @app.route('/api/prodotti', methods=['GET'])
 def get_prodotti():
     try:
-        with connect(
-            host=DB_HOST,
-            user=DB_USER,
-            password=DB_PASSWORD,
-            database=DB_NAME
-        ) as connection:
+        with connect(host=DB_HOST, user=DB_USER, password=DB_PASSWORD, database=DB_NAME) as connection:
             cursor = connection.cursor()
             cursor.execute("SELECT id, nome, prezzo, prezzo * 1.22 AS prezzo_ivato FROM prodotti")
             righe = cursor.fetchall()
-            prodotti = [{
-                "id": r[0],
-                "nome": r[1], 
-                "prezzo": float(r[2]), 
-                "prezzo_ivato": float(r[3])
-            }
-                for r in righe
-            ]
+            prodotti = []
+            for r in righe:
+                prodotti.append({
+                    "id": r[0],
+                    "nome": r[1],
+                    "prezzo": float(r[2]),
+                    "prezzo_ivato": float(r[3])
+                })
             cursor.close()
         return jsonify(prodotti)
     except Error as e:
         print(e)
-        return jsonify({"errore": "Errore di connessione al database"}), 500
-
+        return jsonify({"errore": str(e)}), 500
+        
 if __name__ == '__main__':
     app.run(debug=True)
